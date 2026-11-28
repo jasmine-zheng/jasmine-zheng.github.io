@@ -92,6 +92,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 24px 32px; }
 .card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--accent); }
 .chars .card { text-align: center; padding: 10px 10px 14px; }
 .chars canvas { width: 100%; height: 140px; display: block; }
+.chars .card[data-id="holo"] canvas { background: linear-gradient(#05061a, #130b33); border-radius: 14px; }
 
 .options { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
 .seg { display: inline-flex; background: var(--card); border-radius: 999px; padding: 5px; box-shadow: var(--shadow); }
@@ -166,6 +167,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 24px 32px; }
 }
 .dancer-panel canvas, .cam-panel canvas { width: 100%; height: 100%; display: block; }
 .cam-panel { background: #2d3047; }
+.dancer-panel.holo { background: linear-gradient(#05061a, #130b33); }
 /* Visually hidden but still rendered: Safari may not decode frames for a display:none video. */
 .video-src { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .cam-panel canvas { object-fit: cover; }

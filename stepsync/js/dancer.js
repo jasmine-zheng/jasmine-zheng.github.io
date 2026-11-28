@@ -3,10 +3,11 @@
 export const CHARACTERS = {
   sunny: { name: 'Sunny', kind: 'star', head: '#ffd93d', body: '#ff9f43', limb: '#ffb86b', shoe: '#ee5253', outline: '#7a4a12' },
   bolt: { name: 'Bolt', kind: 'robot', head: '#c8d6e5', body: '#54a0ff', limb: '#8395a7', shoe: '#222f3e', outline: '#1e2a3a' },
-  mimi: { name: 'Mimi', kind: 'kitty', head: '#ffb8d1', body: '#a55eea', limb: '#ffb8d1', shoe: '#5f27cd', outline: '#5a2148' },
   // Teen buddies: smaller heads (older proportions), hair, no rosy cheeks.
   nova: { name: 'Nova', kind: 'headphones', head: '#f1c27d', hair: '#3b2a26', accent: '#ff6b9a', body: '#6c5ce7', limb: '#34495e', shoe: '#f5f6fa', outline: '#1e1b2e', headScale: 0.78 },
   jay: { name: 'Jay', kind: 'cap', head: '#c68642', hair: '#2d2018', accent: '#1dd1a1', body: '#ff7f50', limb: '#576574', shoe: '#ee5253', outline: '#2b1d12', headScale: 0.78 },
+  // Same neon hologram look as the camera character.
+  holo: { name: 'Holo', kind: 'holo', head: '#00e5ff', body: '#00e5ff', limb: '#00e5ff', shoe: '#ff4df0', outline: '#0b0f2a', headScale: 0.85 },
 };
 const TEEN = new Set(['headphones', 'cap']);
 
@@ -98,10 +99,6 @@ function drawHead(ctx, c, r, ch, up, mood, t) {
       }
     }
   } else {
-    for (const s of [-1, 1]) {
-      ctx.beginPath(); ctx.moveTo(s * r * 0.85, -r * 0.35); ctx.lineTo(s * r * 0.75, -r * 1.35); ctx.lineTo(s * r * 0.2, -r * 0.9); ctx.closePath();
-      ctx.fillStyle = ch.head; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = o; ctx.stroke();
-    }
     circle(ctx, { x: 0, y: 0 }, r, ch.head, o);
   }
 
@@ -116,7 +113,6 @@ function drawHead(ctx, c, r, ch, up, mood, t) {
     }
   }
   if (ch.kind !== 'robot' && !TEEN.has(ch.kind)) for (const s of [-1, 1]) circle(ctx, { x: s * r * 0.62, y: r * 0.22 }, r * 0.13, 'rgba(255,107,129,0.45)');
-  if (ch.kind === 'kitty') for (const s of [-1, 1]) for (const dy of [0.12, 0.3]) line(ctx, { x: s * r * 0.55, y: r * dy }, { x: s * r * 1.15, y: r * (dy * 1.6 - 0.1) }, 1.5, o);
 
   ctx.lineWidth = 3; ctx.strokeStyle = ch.kind === 'robot' ? '#222f3e' : '#2d3436'; ctx.lineCap = 'round';
   ctx.beginPath();
@@ -124,6 +120,45 @@ function drawHead(ctx, c, r, ch, up, mood, t) {
   if (mood === 'cheer') {
     ctx.arc(0, mouthY - r * 0.05, r * 0.3, 0, Math.PI); ctx.closePath(); ctx.fillStyle = '#c0392b'; ctx.fill(); ctx.stroke();
   } else { ctx.arc(0, mouthY - r * 0.12, r * 0.25, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+  ctx.restore();
+}
+
+// Neon wireframe buddy, matching the camera character. A dark under-stroke keeps it readable on light backgrounds.
+function drawHolo(ctx, j, P, up, H, glow, floorY) {
+  const CYAN = '#00e5ff', PINK = '#ff4df0', DARK = 'rgba(11,15,42,0.55)';
+  const on = (...keys) => keys.every(k => glow[k] != null && glow[k] >= 0.85);
+  ctx.save();
+  ctx.globalAlpha = 0.35; ctx.strokeStyle = CYAN; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(0, floorY, 0.2 * H, 0.035 * H, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(0, floorY, 0.13 * H, 0.022 * H, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  const neon = (pts, k = 1, hot = false) => {
+    const path = () => { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (const p of pts.slice(1)) ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    ctx.lineWidth = 0.05 * H * k; ctx.strokeStyle = DARK; path();
+    if (hot) { ctx.save(); ctx.shadowColor = '#3dffb5'; ctx.shadowBlur = 0.06 * H; }
+    ctx.globalAlpha = 0.3; ctx.lineWidth = 0.06 * H * k; ctx.strokeStyle = hot ? '#3dffb5' : CYAN; path();
+    ctx.globalAlpha = 1; ctx.lineWidth = 0.022 * H * k; path();
+    ctx.lineWidth = 0.008 * H * k; ctx.strokeStyle = '#ffffff'; path();
+    if (hot) ctx.restore();
+  };
+  ctx.beginPath(); for (const p of [j.sL, j.sR, j.hR, j.hL]) ctx.lineTo(p.x, p.y); ctx.closePath();
+  ctx.fillStyle = 'rgba(0,229,255,0.14)'; ctx.fill();
+  neon([j.sL, j.sR, j.hR, j.hL, j.sL], 0.8);
+  neon([j.hL, j.kL, j.aL], 1, on('thL', 'shL'));
+  neon([j.hR, j.kR, j.aR], 1, on('thR', 'shR'));
+  neon([j.sL, j.eL, j.wL], 1, on('uaL', 'faL'));
+  neon([j.sR, j.eR, j.wR], 1, on('uaR', 'faR'));
+  for (const p of [j.sL, j.sR, j.eL, j.eR, j.wL, j.wR, j.hL, j.hR, j.kL, j.kR, j.aL, j.aR]) circle(ctx, p, 0.018 * H, '#ffffff', PINK, 0.01 * H);
+  const r = P.head, headBottom = add(j.headC, up, -r);
+  neon([j.neckBase, headBottom], 0.7);
+  ctx.save();
+  ctx.translate(j.headC.x, j.headC.y); ctx.rotate(Math.atan2(up.x, -up.y));
+  ctx.beginPath(); ctx.ellipse(0, 0, r * 0.85, r, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(11,15,42,0.75)'; ctx.fill();
+  ctx.shadowColor = PINK; ctx.shadowBlur = 0.05 * H;
+  ctx.lineWidth = 0.014 * H; ctx.strokeStyle = CYAN; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-r * 0.7, -r * 0.22, r * 1.4, r * 0.32, r * 0.16); ctx.fillStyle = PINK; ctx.fill();
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(-r * 0.5, -r * 0.1, r, r * 0.06);
   ctx.restore();
 }
 
@@ -149,6 +184,8 @@ export function drawDancer(ctx, pose, opts) {
     ctx.restore();
     return;
   }
+
+  if (ch.kind === 'holo') { drawHolo(ctx, j, P, up, H, glow, lowest - bounce); ctx.restore(); return; }
 
   const shadowW = 0.16 * H;
   ctx.save(); ctx.globalAlpha = 0.15; ctx.beginPath();

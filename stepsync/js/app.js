@@ -11,7 +11,7 @@ const audio = new BeatBox();
 const tracker = new Tracker($('video'));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const settings = { routine: 0, character: 'sunny', speed: 0.75, camera: true, upperOnly: false, avatar: false };
+const settings = { routine: 0, character: 'sunny', speed: 0.75, camera: true, upperOnly: false, avatar: true };
 let screen = 'start';
 let game = null;
 let preview = false;
@@ -164,7 +164,7 @@ $('camToggle').addEventListener('change', e => {
 });
 $('camCheckBtn').addEventListener('click', () => (preview ? stopPreview() : startPreview()));
 $('upperToggle').addEventListener('change', e => (settings.upperOnly = e.target.checked));
-$('avatarToggle').addEventListener('change', e => (settings.avatar = e.target.checked));
+$('videoToggle').addEventListener('change', e => (settings.avatar = !e.target.checked));
 $('muteBtn').addEventListener('click', () => {
   audio.setMuted(!audio.muted);
   $('muteBtn').textContent = `Sound: ${audio.muted ? 'off' : 'on'}`;
@@ -221,6 +221,7 @@ async function startGame() {
     lastLabelIdx: -2, lastCount: null, cheerUntil: 0, segScores: {},
   };
   $('stage').classList.toggle('solo', !useCamera);
+  document.querySelector('.dancer-panel').classList.toggle('holo', settings.character === 'holo');
   $('scoreVal').textContent = '0';
   $('combo').textContent = '';
   $('moveLabel').textContent = 'Get ready!';
