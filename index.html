@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jasmine Yaxin Zheng</title>
   <link rel="icon" type="image/png" href="images/icon.png">
-  <meta name="description" content="{site_name} — pianist, dancer, writer, and aspiring scientist.">
+  <meta name="description" content="Jasmine Zheng is a student, writer, dancer and pianist fascinated by the human mind and the cultures that shape it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quote-note { margin: 28px 0 20px; padding: 12px 20px; background: var(--bg-light); border-left: 3px solid var(--accent); text-align: left; }
+    .quote-note span { color: var(--text-light); }
+    @media (max-width: 768px) {
+      .nav-links { top: 100px; }
+      .footer-links { flex-wrap: wrap; padding: 0 16px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -18,7 +26,7 @@
   <nav class="navbar">
     <div class="container">
       <a href="index.html" class="nav-brand">
-        <img src="images/upload_202606/title.jpg" alt="Jasmine Zheng" style="height: 130px; width: auto;">
+        <img src="images/web/title.jpg" alt="Jasmine Zheng" style="height: 98px; width: 329px; object-fit: cover;">
       </a>
       <button class="nav-toggle" aria-label="Toggle navigation">
         <span></span><span></span><span></span>
@@ -41,39 +49,39 @@
     <div class="swiper hero-carousel">
       <div class="swiper-wrapper">
         <div class="swiper-slide" style="background-color: #f8f9fa;">
-          <img src="images/upload_202606/front_page/front_1.PNG" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
-          <img src="images/upload_202606/front_page/front_2.PNG" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
-          <img src="images/upload_202606/front_page/front_3.PNG" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
+          <img src="images/web/front_1.jpg" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
+          <img src="images/web/front_2.jpg" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
+          <img src="images/web/front_3.jpg" alt="Jasmine Zheng" style="width:33.33%;object-fit:cover;object-position:center 40%">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/dance2.jpg" alt="Dance" style="object-position:center 40%">
+          <img src="images/web/dance2.jpg" alt="Dance" style="object-position:center 40%">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/upload_202606/revised/dance_ballet_revised1.png" alt="Dance Ballet" style="width:100%;height:100%;object-fit:cover">
+          <img src="images/web/dance_ballet_revised1.jpg" alt="Dance Ballet" style="width:100%;height:100%;object-fit:cover">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/upload_202606/revised/piano_revised.jpg" alt="Music" style="object-fit:cover;object-position:center 80%">
+          <img src="images/web/piano_revised.jpg" alt="Music" style="object-fit:cover;object-position:center 80%">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/upload_202606/writing_workshop/writing_workshop2.jpg" alt="Writing Workshop" style="object-fit:cover;object-position:center 30%">
+          <img src="images/web/writing_workshop2.jpg" alt="Writing Workshop" style="object-fit:cover;object-position:center 30%">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/book_blooming_mind_combined.png" alt="The Blooming Mind" style="width:100%;object-fit:cover">
+          <img src="images/web/book-combined.jpg" alt="The Blooming Mind" style="width:100%;object-fit:cover">
           <div class="slide-overlay">
           </div>
         </div>
         <div class="swiper-slide">
-          <img src="images/upload_202606/volunteer/basis_lower_school.jpg" alt="BASIS Silicon Valley" style="object-fit:cover;object-position:center 20%">
+          <img src="images/web/basis.jpg" alt="BASIS Silicon Valley" style="object-fit:cover;object-position:center 20%">
           <div class="slide-overlay">
           </div>
         </div>
@@ -90,18 +98,19 @@
       <div>
         <div class="about-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
           <h1 style="font-size: 2rem;">About Me</h1>
-          <p class="about-tagline">Savoir, penser, rêver. Je pense, donc je suis.</p>
+          <p class="about-tagline" lang="fr">Savoir, penser, rêver. Tout est là.</p>
           <div class="about-text" style="text-align: left;">
             <p>
-              Hi, I'm Jasmine Zheng! I'm a student, aspiring physician, writer, dancer, and pianist fascinated by the human mind.
+              Hi, I'm Jasmine Zheng! I'm a student, writer, dancer, and pianist, fascinated by the human mind and by the cultures that shape it.
             </p>
             <p>
-              I love exploring the space where science and creativity meet, whether I'm researching neuroscience and sleep, writing stories, making art, or dancing. I'm always asking questions, trying new things, and finding connections between seemingly different interests.
+              I love exploring the space where science, culture, and creativity meet, whether I'm <a href="pages/neuroscience.html">researching neuroscience and sleep</a>, <a href="pages/neuroscience.html#chinese-medicine">learning about Chinese medicine and culture</a>, <a href="pages/writing.html">writing stories</a>, <a href="pages/art.html">making art</a>, or <a href="pages/dance.html">dancing</a>. I'm always asking questions, trying new things, and finding connections between seemingly different interests.
             </p>
             <p>
               This website is a little collection of the things I've created, discovered, and cared about along the way. I hope you find something here that sparks your curiosity, too!
             </p>
           </div>
+          <blockquote class="quote-note"><em lang="fr">Savoir, penser, rêver. Tout est là.</em> <span>To know, to think, to dream. It's all there. &mdash;&nbsp;Victor&nbsp;Hugo</span></blockquote>
         </div>
       </div>
     </div>
@@ -116,31 +125,31 @@
       </div>
       <div class="explore-grid">
         <a href="pages/neuroscience.html" class="explore-card">
-          <img src="images/summer_programs/lab usc.jpg" alt="Neuroscience">
+          <img src="images/web/lab.jpg" alt="Neuroscience">
           <div class="explore-label">Neuroscience</div>
         </a>
         <a href="pages/writing.html" class="explore-card">
-          <img src="images/workshop_book1.jpg" alt="Writing">
+          <img src="images/web/workshop-book.jpg" alt="Writing">
           <div class="explore-label">Writing</div>
         </a>
         <a href="pages/community.html" class="explore-card">
-          <img src="images/upload_202606/volunteer/basis_lower_school.jpg" alt="Teaching">
+          <img src="images/web/basis.jpg" alt="Teaching">
           <div class="explore-label">Teaching</div>
         </a>
         <a href="pages/dance.html" class="explore-card">
-          <img src="images/upload_202606/dance/RichYeePhoto-330.JPG" alt="Dance" style="object-position:center 6%">
+          <img src="images/web/ballet-duo.jpg" alt="Dance" style="object-position:center 6%">
           <div class="explore-label">Dance</div>
         </a>
         <a href="pages/music.html" class="explore-card">
-          <img src="images/american_protege_1957.JPG" alt="Music" style="object-fit:cover;object-position:center 40%">
+          <img src="images/web/piano.jpg" alt="Music" style="object-fit:cover;object-position:center 40%">
           <div class="explore-label">Music</div>
         </a>
         <a href="pages/art.html" class="explore-card">
-          <img src="images/upload_202606/art/art_1.jpg" alt="Art">
+          <img src="images/web/art-1.jpg" alt="Art">
           <div class="explore-label">Art</div>
         </a>
         <a href="pages/experiences.html" class="explore-card">
-          <img src="images/rock_climbing.jpg" alt="Sports &amp; Outdoors">
+          <img src="images/web/climbing.jpg" alt="Sports &amp; Outdoors">
           <div class="explore-label">Sports &amp; Outdoors</div>
         </a>
       </div>
